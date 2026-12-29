@@ -1,0 +1,11 @@
+name = "solcardflow-vibed-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+DAILY_SPEND_CAP_USD = "250"
+BLOCKED_MERCHANTS = "UNVERIFIED,GAMBLING,UNKNOWN_POS"
+
+# Set secrets via:
+# wrangler secret put VIBED_API_KEY
+# wrangler secret put VIBED_WEBHOOK_SECRET
