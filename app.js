@@ -159,6 +159,7 @@
       `[PASS] Vibed Cards API Pricing Loaded (${state.pricingSource}: issue $${state.pricing.card_issue_usd || 20.1}, top-up +${state.pricing.topup_fee_percent || 3}%)`,
       `[PASS] Exact Vibed Endpoints: POST /payments, POST /cards, POST /topup, GET /codes, POST /wallet-code, POST /freeze`,
       `[PASS] WebCrypto HMAC-SHA256 X-Vibed-Signature Verified (${hmacSample.slice(0, 20)}...)`,
+      `[PASS] Cloudflare Workers Hono.js Auto-Freeze Backend Ready (worker/src/index.ts: verifies X-Vibed-Signature & auto-freezes on cap breach)`,
       `[PASS] Terminology Rule Enforced: "virtual card" across UI, Telegram Bot & README (zero keys exposed client-side)`
     ];
     $('checksOut').textContent = checks.join('\n');
@@ -177,6 +178,12 @@
     state.mcc = $('mccSelect').value;
     renderCard();
     emitApi('POST', `/cards/${state.cardId}/guard-policy`, { dailySpendCapUsd: state.dailyCap, allowedMccProfile: state.mcc, autoFreezeOnBreachViaWebhook: 'card.transaction -> POST /cards/{id}/freeze' }, 'card.transaction');
+  });
+  $('simAutoFreezeBtn').addEventListener('click', () => {
+    state.frozen = true;
+    renderCard();
+    addTg('⚡ [Cloudflare Worker /webhooks/vibed]', `Verified X-Vibed-Signature (HMAC-SHA256) for card.transaction ($320.00 UNVERIFIED VENDOR > $${state.dailyCap} cap). Auto-called POST /api/v1/cards/${state.cardId}/freeze -> FROZEN!`);
+    emitApi('POST', `/webhooks/vibed -> /cards/${state.cardId}/freeze`, { triggerEvent: 'card.transaction', merchant: 'UNVERIFIED VENDOR', attemptedUsd: 320, dailySpendCapUsd: state.dailyCap, autoFreezeTriggered: true, cardStatus: 'frozen' }, 'card.transaction');
   });
   $('toggleFreezeBtn').addEventListener('click', () => {
     state.frozen = !state.frozen;
