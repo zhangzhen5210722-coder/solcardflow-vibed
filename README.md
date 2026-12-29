@@ -18,7 +18,8 @@ Executed live against `https://vibed.cards/api/v1` using a server-side `vbd_test
 4. **Live Card Freeze & Unfreeze Controls:**
    - `POST /api/v1/cards/card_test_online_abwjkigym7/freeze` → `status: "frozen"`
    - `POST /api/v1/cards/card_test_online_abwjkigym7/unfreeze` → `status: "active"`
-5. **Webhook Security:** WebCrypto & Node.js timing-safe HMAC-SHA256 `X-Vibed-Signature` verification in both browser (`app.js`) and Telegram bot adapter (`bot/telegram_card_bot.mjs`).
+5. **Production Cloudflare Workers Edge Backend (`worker/src/index.ts`):** Built with **Hono.js** for zero-idle-cost edge execution—holds `VIBED_API_KEY` and `VIBED_WEBHOOK_SECRET` strictly server-side, proxies `GET /api/pricing`, creates customer Solana USDC checkouts (`POST /api/payments`), and receives `POST /webhooks/vibed` with constant-time WebCrypto HMAC-SHA256 `X-Vibed-Signature` verification, event-ID deduplication, and **real-time auto-freeze (`POST /api/v1/cards/{id}/freeze`)** whenever a `card.transaction` breaches the daily cap or blocked-merchant policy.
+6. **Telegram Virtual Card Bot (`bot/telegram_card_bot.mjs`):** Supports `/pricing`, `/cards`, `/newcard`, `/topup`, `/freeze`, `/codes`, and `/wallet` (Apple Pay / Google Pay `wallet_link`).
 
 ## License
 MIT
