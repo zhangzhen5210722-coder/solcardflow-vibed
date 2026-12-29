@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolCardFlow — Cross-Chain Solana Virtual Card Spend Guard &amp; Telegram Bot (Vibed Hackathon)</title>
+  <style>
+    :root { --bg:#070a12; --card:#101727; --elev:#0c1220; --border:#23314c; --text:#eef4ff; --muted:#91a6c9; --sol:#14f195; --purp:#9945ff; --cyan:#22d3ee; --amber:#f59e0b; --mono:"Cascadia Code",Consolas,monospace; --sans:"Segoe UI",system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:13.5px; line-height:1.45; }
+    .wrap { max-width:1200px; margin:0 auto; padding:16px 18px 36px; }
+    .head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; background:linear-gradient(135deg, rgba(153,69,255,0.14), rgba(20,241,149,0.08), var(--card)); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin-bottom:14px; }
+    h1 { margin:0; font-size:20px; } h2 { margin:0 0 8px; font-size:15px; }
+    .sub { color:var(--muted); font-size:12px; margin-top:3px; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid rgba(20,241,149,0.4); background:rgba(20,241,149,0.12); color:var(--sol); }
+    .pill.purp { border-color:rgba(153,69,255,0.45); background:rgba(153,69,255,0.15); color:#d8b4fe; }
+    .grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:14px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    .kpi, .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:13px 15px; }
+    .kpi-v { font-size:19px; font-weight:800; font-family:var(--mono); color:var(--sol); margin:3px 0; }
+    .kpi-l, .muted { font-size:11.5px; color:var(--muted); }
+    .vcard { background:linear-gradient(135deg, #1b1038, #0b2938 60%, #093226); border:1px solid rgba(20,241,149,0.45); border-radius:15px; padding:18px; margin-bottom:12px; position:relative; }
+    .vcard-num { font-family:var(--mono); font-size:19px; letter-spacing:2px; margin:14px 0 10px; color:#fff; }
+    .vcard-row { display:flex; justify-content:space-between; font-size:12px; color:#cbd5e1; }
+    .form { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:10px; }
+    label { display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--muted); }
+    input, select { background:#090f1d; border:1px solid var(--border); color:#fff; border-radius:8px; padding:7px 9px; font-size:12.5px; }
+    .btn { background:#18243b; border:1px solid #334c72; color:#fff; border-radius:9px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg, #9945ff, #14f195); color:#070a12; border:none; }
+    .btn.danger { background:#4c1d2c; border-color:#fb7185; color:#fecdd3; }
+    .btns { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    pre { margin:0; background:#050810; border:1px solid var(--border); border-radius:10px; padding:10px; font-family:var(--mono); font-size:11.5px; color:#bae6fd; white-space:pre-wrap; word-break:break-all; max-height:220px; overflow-y:auto; }
+    .tg { background:#0c1626; border:1px solid #243b5e; border-radius:12px; padding:12px; font-family:var(--mono); font-size:12px; display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+    .tg-msg { background:#13233b; padding:7px 10px; border-radius:8px; color:#e0f2fe; }
+    .tg-msg.bot { background:#112b28; border-left:3px solid var(--sol); }
+    @media (max-width:900px) { .grid, .kpis, .form { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h1>SolCardFlow</h1>
+          <span class="pill">Vibed $25K Solana Hackathon</span>
+          <span class="pill purp">White-Label Virtual Card API + Telegram Bot</span>
+        </div>
+        <div class="sub">Cross-Chain Treasury-to-Solana Virtual Card On-Ramp, Per-Merchant Spend Guard &amp; Telegram Virtual Card Controls</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="pill" id="rpcBadge">Solana RPC: Probing...</span>
+        <button class="btn primary" id="refreshSolBtn" type="button">Refresh Live Solana RPC</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-l">Solana Mainnet Slot</div><div class="kpi-v" id="kpiSlot">—</div><div class="kpi-l" id="kpiRpcUrl">Live JSON-RPC</div></div>
+      <div class="kpi"><div class="kpi-l">Virtual Card Status</div><div class="kpi-v" id="kpiCardStatus">ACTIVE</div><div class="kpi-l">Instant freeze / spend guard</div></div>
+      <div class="kpi"><div class="kpi-l">Daily Virtual Card Cap</div><div class="kpi-v" id="kpiCap">$250.00</div><div class="kpi-l">Per-merchant policy enforced</div></div>
+      <div class="kpi"><div class="kpi-l">Vibed API Adapter</div><div class="kpi-v" id="kpiMode">SANDBOX-READY</div><div class="kpi-l">Drop-in key from Vibed portal</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Virtual Card Control &amp; Cross-Chain Solana Top-Up</h2>
+        <div class="vcard">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>SOLCARDFLOW · VIBED VIRTUAL CARD</strong>
+            <span class="pill" id="cardStateBadge">ACTIVE · SOLANA USDC</span>
+          </div>
+          <div class="vcard-num" id="cardMaskedNum">4532  ••••  ••••  8841</div>
+          <div class="vcard-row">
+            <span>HOLDER: ONCHAIN NOTES TREASURY</span>
+            <span>BALANCE: <strong id="cardBalance">$480.00 USDC</strong></span>
+          </div>
+        </div>
+
+        <div class="form">
+          <label>Source Chain (Bring Users to Solana)
+            <select id="srcChain">
+              <option value="BSC">BNB Smart Chain (USDT → Solana USDC)</option>
+              <option value="BASE">Base (USDC → Solana USDC)</option>
+              <option value="ARB">Arbitrum (USDC → Solana USDC)</option>
+              <option value="SOL">Native Solana (USDC Instant Load)</option>
+            </select>
+          </label>
+          <label>Top-Up Amount (USDC)
+            <input id="topupAmt" type="number" min="10" value="150" />
+          </label>
+          <label>Daily Spend Cap (USD)
+            <input id="dailyCap" type="number" min="10" value="250" />
+          </label>
+          <label>Allowed Merchant Category
+            <select id="mccSelect">
+              <option value="CLOUD_AI">Cloud GPUs &amp; AI APIs Only</option>
+              <option value="TRAVEL_SAAS">Creator Software &amp; SaaS</option>
+              <option value="ALL">All Verified Online Merchants</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="btns">
+          <button class="btn primary" id="issueTopupBtn" type="button">Route to Solana &amp; Top Up Virtual Card</button>
+          <button class="btn" id="applyPolicyBtn" type="button">Apply Spend Guard Policy</button>
+          <button class="btn danger" id="toggleFreezeBtn" type="button">Freeze / Unfreeze Virtual Card</button>
+        </div>
+
+        <div class="kpi-l" style="margin-bottom:4px;">Vibed White-Label Cards API Request Preview (Drop-in Sandbox Key Ready)</div>
+        <pre id="apiOut">Click any virtual card action to inspect the Vibed Cards API payload...</pre>
+      </div>
+
+      <div class="card">
+        <h2>2. White-Label Telegram Virtual Card Bot Simulator</h2>
+        <div class="tg" id="tgFeed">
+          <div class="tg-msg">/start — Connected Solana wallet Eyy4...TqF1</div>
+          <div class="tg-msg bot">SolCardFlow Virtual Card Bot ready. Balance: $480.00 USDC · Daily Cap: $250.00 · Policy: CLOUD_AI.</div>
+        </div>
+        <div class="btns">
+          <button class="btn" onclick="runBotCmd('/balance')">/balance</button>
+          <button class="btn" onclick="runBotCmd('/topup 150 BSC')">/topup 150 BSC</button>
+          <button class="btn" onclick="runBotCmd('/limit 100')">/limit 100</button>
+          <button class="btn" onclick="runBotCmd('/freeze')">/freeze</button>
+          <button class="btn primary" onclick="runBotCmd('/newcard SaaS-Team')">/newcard SaaS-Team</button>
+        </div>
+        <h2>3. Live Verification Checks</h2>
+        <pre id="checksOut">Running live Solana RPC &amp; virtual card guard checks...</pre>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
