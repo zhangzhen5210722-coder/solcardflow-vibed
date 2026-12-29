@@ -1,0 +1,170 @@
+{
+    "timestamp":  "2026-12-29T06:04:30.2476656Z",
+    "baseUrl":  "https://vibed.cards/api/v1",
+    "livemode":  false,
+    "paymentId":  "pay_test_bk0sqec0v2fv",
+    "sandboxPay":  {
+                       "id":  "pay_test_bk0sqec0v2fv",
+                       "object":  "payment",
+                       "status":  "completed",
+                       "purpose":  "card",
+                       "card_type":  "online",
+                       "card_id":  "card_test_online_abwjkigym7",
+                       "client_ref":  "solcardflow_demo_1",
+                       "amount_usd":  25,
+                       "price_usd":  36.1,
+                       "fee_usd":  0,
+                       "pay_amount":  36.1,
+                       "pay_currency":  "USDC",
+                       "pay_network":  "solana",
+                       "pay_address":  "SANDBOX-no-real-address",
+                       "checkout_url":  null,
+                       "solana_pay_url":  null,
+                       "received_usdc":  36.1,
+                       "expires_at":  "2026-12-30T06:03:52.133Z",
+                       "created_at":  "2026-12-29T06:03:52.133Z",
+                       "error":  null,
+                       "livemode":  false,
+                       "sandbox_pay_endpoint":  "POST /api/v1/sandbox/payments/pay_test_bk0sqec0v2fv/pay"
+                   },
+    "paymentAfter":  {
+                         "id":  "pay_test_bk0sqec0v2fv",
+                         "object":  "payment",
+                         "status":  "completed",
+                         "purpose":  "card",
+                         "card_type":  "online",
+                         "card_id":  "card_test_online_abwjkigym7",
+                         "client_ref":  "solcardflow_demo_1",
+                         "amount_usd":  25,
+                         "price_usd":  36.1,
+                         "fee_usd":  0,
+                         "pay_amount":  36.1,
+                         "pay_currency":  "USDC",
+                         "pay_network":  "solana",
+                         "pay_address":  "SANDBOX-no-real-address",
+                         "checkout_url":  null,
+                         "solana_pay_url":  null,
+                         "received_usdc":  36.1,
+                         "expires_at":  "2026-12-30T06:03:52.133Z",
+                         "created_at":  "2026-12-29T06:03:52.133Z",
+                         "error":  null,
+                         "livemode":  false,
+                         "sandbox_pay_endpoint":  "POST /api/v1/sandbox/payments/pay_test_bk0sqec0v2fv/pay"
+                     },
+    "cardId":  "card_test_online_abwjkigym7",
+    "cardActivate":  {
+                         "id":  "card_test_online_abwjkigym7",
+                         "status":  "active",
+                         "client_ref":  "solcardflow_demo_1",
+                         "name":  "SolCardFlow AI Ops",
+                         "email":  "zhangzhen5210722@gmail.com",
+                         "type":  "online",
+                         "wallet_method":  "none",
+                         "created_at":  "2026-12-29T06:04:30.712Z",
+                         "last4":  "7101",
+                         "expiry":  "12/29",
+                         "balance_usd":  25,
+                         "frozen":  false,
+                         "livemode":  false
+                     },
+    "cardDetails":  {
+                        "id":  "card_test_online_abwjkigym7",
+                        "status":  "active",
+                        "client_ref":  "solcardflow_demo_1",
+                        "name":  "SolCardFlow AI Ops",
+                        "email":  "zhangzhen5210722@gmail.com",
+                        "type":  "online",
+                        "wallet_method":  "none",
+                        "created_at":  "2026-12-29T06:04:30.712Z",
+                        "last4":  "7101",
+                        "expiry":  "12/29",
+                        "balance_usd":  25,
+                        "frozen":  false,
+                        "livemode":  false
+                    },
+    "txApproved":  {
+                       "card_id":  "card_test_online_abwjkigym7",
+                       "transaction":  {
+                                           "id":  "tx_test_ep0y3tzqgc",
+                                           "description":  "OPENAI API",
+                                           "amount_usd":  -12.5,
+                                           "currency":  "USD",
+                                           "type":  "purchase",
+                                           "status":  "success",
+                                           "decline_reason":  null,
+                                           "date":  "2026-12-29T06:04:35.138Z"
+                                       },
+                       "balance_usd":  12.5,
+                       "livemode":  false
+                   },
+    "txDeclined":  {
+                       "card_id":  "card_test_online_abwjkigym7",
+                       "transaction":  {
+                                           "id":  "tx_test_hpecqf3yzt",
+                                           "description":  "UNVERIFIED VENDOR",
+                                           "amount_usd":  -320,
+                                           "currency":  "USD",
+                                           "type":  "purchase",
+                                           "status":  "declined",
+                                           "decline_reason":  "Declined (simulated)",
+                                           "date":  "2026-12-29T06:04:35.720Z"
+                                       },
+                       "balance_usd":  12.5,
+                       "livemode":  false
+                   },
+    "freeze":  {
+                   "id":  "card_test_online_abwjkigym7",
+                   "status":  "frozen",
+                   "livemode":  false
+               },
+    "unfreeze":  {
+                     "id":  "card_test_online_abwjkigym7",
+                     "status":  "active",
+                     "livemode":  false
+                 },
+    "transactions":  {
+                         "data":  [
+                                      {
+                                          "id":  "tx_test_hpecqf3yzt",
+                                          "description":  "UNVERIFIED VENDOR",
+                                          "amount_usd":  -320,
+                                          "currency":  "USD",
+                                          "type":  "purchase",
+                                          "status":  "declined",
+                                          "decline_reason":  "Declined (simulated)",
+                                          "date":  "2026-12-29T06:04:35.720Z"
+                                      },
+                                      {
+                                          "id":  "tx_test_ep0y3tzqgc",
+                                          "description":  "OPENAI API",
+                                          "amount_usd":  -12.5,
+                                          "currency":  "USD",
+                                          "type":  "purchase",
+                                          "status":  "success",
+                                          "decline_reason":  null,
+                                          "date":  "2026-12-29T06:04:35.138Z"
+                                      },
+                                      {
+                                          "id":  "tx_test_1gc9xiqd5c",
+                                          "description":  "Top up",
+                                          "amount_usd":  25,
+                                          "currency":  "USD",
+                                          "type":  "topup",
+                                          "status":  "success",
+                                          "decline_reason":  null,
+                                          "date":  "2026-12-29T06:04:30.712Z"
+                                      }
+                                  ],
+                         "livemode":  false
+                     },
+    "ledger":  {
+                   "data":  [
+
+                            ],
+                   "livemode":  false
+               },
+    "balanceAfter":  {
+                         "balance_usd":  1000,
+                         "livemode":  false
+                     }
+}
